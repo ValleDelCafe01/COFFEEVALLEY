@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COFFEEVALLEY</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f1ee;
+    color: #3e2723;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background:
+        linear-gradient(135deg, rgba(62,39,35,.96), rgba(121,85,72,.94)),
+        url("img/granosdecafe.jfif");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 55px 20px 40px;
+}
+
+header h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    margin-bottom: 8px;
+}
+
+header h2 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+.header-info {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-badge {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 10px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.busqueda {
+    margin: 28px auto 0;
+    max-width: 650px;
+    display: flex;
+    gap: 8px;
+}
+
+.busqueda input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 9px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.busqueda button {
+    padding: 15px 22px;
+    background: #795548;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.busqueda button:hover {
+    background: #5d4037;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    background: #6d4c41;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 4px;
+}
+
+nav a:hover {
+    color: #d7ccc8;
+}
+
+.nav-cart {
+    background: #3e2723;
+    padding: 8px 14px !important;
+    border-radius: 20px;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section {
+    padding: 65px 25px;
+}
+
+section h2 {
+    text-align: center;
+    color: #5d4037;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+/* =========================
+   INICIO
+========================= */
+
+#inicio {
+    background:
+        linear-gradient(rgba(239,235,233,.93), rgba(239,235,233,.93)),
+        url("img/granosdecafe2.jfif");
+    background-size: cover;
+    text-align: center;
+}
+
+#inicio h2 {
+    font-size: 38px;
+}
+
+#inicio p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.boton-principal {
+    display: inline-block;
+    margin-top: 25px;
+    background: #795548;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton-principal:hover {
+    background: #5d4037;
+}
+
+.benefit-row {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.benefit-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.benefit-box span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+.categorias {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.categoria-btn {
+    border: 2px solid #795548;
+    color: #795548;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.categoria-btn:hover,
+.categoria-btn.activa {
+    background: #795548;
+    color: white;
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.filtros {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filtros select {
+    padding: 12px 15px;
+    border: 1px solid #bcaaa4;
+    border-radius: 8px;
+    background: white;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.productos {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    transition: .25s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 25px rgba(0,0,0,.18);
+}
+
+.imagen-producto {
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+}
+
+.etiqueta {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: #795548;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.favorito {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    font-size: 21px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.contenido-card {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #6d4c41;
+    min-height: 48px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+.precio {
+    font-size: 25px;
+    color: #5d4037;
+    font-weight: bold;
+    margin: 13px 0 5px;
+}
+
+.precio-tachado {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 14px;
+}
+
+.estrellas {
+    color: #a1887f;
+    margin: 8px;
+}
+
+.stock {
+    font-size: 13px;
+    margin: 9px;
+    font-weight: bold;
+}
+
+.stock.alto {
+    color: #6d4c41;
+}
+
+.stock.medio {
+    color: #8d6e63;
+}
+
+.stock.bajo {
+    color: #8d4f45;
+}
+
+.cantidad {
+    width: 75px;
+    padding: 9px;
+    border: 1px solid #bcaaa4;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.btn-comprar {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.btn-comprar:hover {
+    background: #4e342e;
+}
+
+.sin-resultados {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    font-size: 20px;
+}
+
+/* =========================
+   OFERTAS
+========================= */
+
+#ofertas {
+    background: #efebe9;
+}
+
+.contador-oferta {
+    max-width: 700px;
+    margin: -10px auto 30px;
+    text-align: center;
+    background: #795548;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.ofertas-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.oferta {
+    background: white;
+    border: 3px solid #8d6e63;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.oferta h3 {
+    color: #6d4c41;
+    margin: 10px 0;
+}
+
+.descuento {
+    display: inline-block;
+    background: #795548;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.precio-anterior {
+    text-decoration: line-through;
+    color: #777;
+    margin-top: 15px;
+}
+
+.precio-oferta {
+    font-size: 32px;
+    color: #5d4037;
+    font-weight: bold;
+    margin: 8px;
+}
+
+/* =========================
+   FAVORITOS
+========================= */
+
+#favoritos {
+    background: white;
+}
+
+.favoritos-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.favorito-item {
+    background: #f5f1ee;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorito-item button {
+    border: none;
+    background: #795548;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/* =========================
+   CARRITO
+========================= */
+
+#carrito {
+    background: #efebe9;
+}
+
+.carrito-container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+
+.producto-carrito {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #ddd;
+    padding: 17px 0;
+}
+
+.producto-carrito h4 {
+    color: #6d4c41;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.controles button {
+    border: none;
+    background: #795548;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 5px;
+}
+
+.controles .eliminar {
+    background: #795548;
+}
+
+.resumen {
+    margin-top: 25px;
+    border-top: 2px solid #6d4c41;
+    padding-top: 20px;
+    text-align: right;
+}
+
+.resumen p {
+    font-size: 18px;
+    margin: 8px;
+}
+
+.total {
+    font-size: 29px !important;
+    font-weight: bold;
+    color: #5d4037;
+}
+
+.retiro-info {
+    margin-top: 15px;
+    padding: 14px;
+    background: #efebe9;
+    border-radius: 9px;
+    text-align: left;
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.datos-cliente {
+    margin-top: 30px;
+    padding: 25px;
+    background: #fafafa;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.datos-cliente h3 {
+    color: #6d4c41;
+    margin-bottom: 17px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #6d4c41;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.acciones-carrito {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.btn-factura {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.btn-vaciar {
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    margin: 5px;
+}
+
+/* =========================
+   PEDIDOS
+========================= */
+
+#pedidos {
+    background: white;
+}
+
+.pedido {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    background: #fafafa;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.estado {
+    color: white;
+    background: #6d4c41;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.pedido-recibido {
+    color: white;
+    background: #2e7d32;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.btn-recibido {
+    margin-top: 15px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-recibido:hover {
+    background: #1b5e20;
+    transform: translateY(-1px);
+}
+
+.confirmacion-recibido {
+    margin-top: 15px;
+    padding: 12px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* =========================
+   BENEFICIOS
+========================= */
+
+#beneficios {
+    background: #f5f1ee;
+}
+
+.beneficios-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.beneficio {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.beneficio .icono {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+#faq {
+    background: #e8e0dc;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    background: white;
+    padding: 18px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+summary {
+    font-weight: bold;
+    color: #6d4c41;
+}
+
+details p {
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.modal-contenido {
+    max-width: 760px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.factura-header {
+    text-align: center;
+    border-bottom: 2px solid #6d4c41;
+    padding-bottom: 20px;
+}
+
+.factura-header h1 {
+    color: #6d4c41;
+}
+
+.datos-factura {
+    margin: 20px 0;
+    line-height: 1.9;
+}
+
+.tabla-factura {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-factura th,
+.tabla-factura td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.tabla-factura th {
+    background: #6d4c41;
+    color: white;
+}
+
+.totales-factura {
+    margin-top: 20px;
+    text-align: right;
+    line-height: 2;
+}
+
+.cerrar {
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+}
+
+.imprimir {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin-right: 8px;
+}
+
+/* =========================
+   MENSAJE
+========================= */
+
+#mensaje {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    max-width: 350px;
+    background: #6d4c41;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 9px;
+    display: none;
+    z-index: 9000;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #3e2723;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #d7ccc8;
+}
+
+.copyright {
+    margin-top: 30px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    padding-top: 20px;
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .modal-contenido,
+    .modal-contenido * {
+        visibility: visible;
+    }
+
+    .modal-contenido {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .cerrar,
+    .imprimir {
+        display: none;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    .productos,
+    .ofertas-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .benefit-row,
+    .beneficios-grid,
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    nav {
+        position: relative;
+    }
+
+    .busqueda {
+        flex-direction: column;
+    }
+
+    .productos,
+    .ofertas-grid,
+    .benefit-row,
+    .beneficios-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .producto-carrito {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .carrito-container {
+        padding: 18px;
+    }
+
+    .modal {
+        padding: 8px;
+    }
+
+    .modal-contenido {
+        padding: 18px;
+    }
+
+    .tabla-factura {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>COFFEEVALLEY</h1>
+
+    <h2>CAFE DEL VALLE</h2>
+
+    <p>
+        Energía y Calidad para toda tu familia
+    </p>
+
+    <div class="header-info">
+
+        <div class="header-badge">
+            Retiro en punto de venta
+        </div>
+
+        <div class="header-badge">
+            Compra segura
+        </div>
+
+        <div class="header-badge">
+            Productos de calidad
+        </div>
+
+        <div class="header-badge">
+            Compra en línea
+        </div>
+
+    </div>
+
+    <div class="busqueda">
+
+        <input
+            type="text"
+            id="buscador"
+            placeholder="Buscar cafe, pan, pastelitos..."
+            oninput="aplicarFiltros()"
+        >
+
+        <button onclick="aplicarFiltros()">
+            Buscar
+        </button>
+
+    </div>
+
+</header>
+
+<nav>
+
+    <a href="#inicio">Inicio</a>
+
+    <a href="#productos">Productos</a>
+
+    <a href="#ofertas">Ofertas</a>
+
+    <a href="#favoritos">Favoritos</a>
+
+    <a href="#beneficios">Beneficios</a>
+
+    <a href="#pedidos">Pedidos</a>
+
+    <a href="#faq">Ayuda</a>
+
+    <a href="#carrito" class="nav-cart">
+        🛒 Carrito
+        (<span id="contador">0</span>)
+    </a>
+
+</nav>
+
+<section id="inicio">
+
+    <h2>Bienvenido a COFFEEVALLEY</h2>
+
+    <p>
+        Descubre nuestra selección de bebidas, panes y 
+        pastelitos pensados para acompañar tu dia
+    </p>
+
+    <a href="#productos" class="boton-principal">
+        Explorar productos
+    </a>
+
+    <div class="benefit-row">
+
+        <div class="benefit-box">
+            <span>🏪</span>
+            <strong>Retiro en tienda</strong>
+            <p>
+                Realiza tu pedido en línea
+                y retíralo en el punto de venta.
+            </p>
+        </div>
+
+        <div class="benefit-box">
+            <span>💳</span>
+            <strong>Pago fácil</strong>
+            <p>
+                Efectivo, tarjeta o transferencia.
+            </p>
+        </div>
+
+        <div class="benefit-box">
+            <span>🎁</span>
+            <strong>Promociones</strong>
+            <p>
+                Encuentra descuentos especiales cada día.
+            </p>
+        </div>
+
+        <div class="benefit-box">
+            <span>⭐</span>
+            <strong>Calidad</strong>
+            <p>
+                Productos seleccionados para tu familia.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="productos">
+
+    <h2>Catálogo de Productos</h2>
+
+    <div class="categorias">
+
+        <button class="categoria-btn activa"
+                onclick="seleccionarCategoria('Todos', this)">
+            Todos
+        </button>
+
+        <button class="categoria-btn"
+                onclick="seleccionarCategoria('Bebidas', this)">
+            Bebidas
+        </button>
+
+        <button class="categoria-btn"
+                onclick="seleccionarCategoria('Cereales', this)">
+            Pan Comun
+        </button>
+
+        <button class="categoria-btn"
+                onclick="seleccionarCategoria('Granolas', this)">
+            Manteca
+        </button>
+
+        <button class="categoria-btn"
+                onclick="seleccionarCategoria('Snacks', this)">
+            Pastelitos
+        </button>
+
+        <button class="categoria-btn"
+                onclick="seleccionarCategoria('Barras', this)">
+            Chocolate
+        </button>
+
+    </div>
+
+    <div class="filtros">
+
+        <select id="orden" onchange="aplicarFiltros()">
+
+            <option value="default">
+                Ordenar productos
+            </option>
+
+            <option value="menor">
+                Precio: menor a mayor
+            </option>
+
+            <option value="mayor">
+                Precio: mayor a menor
+            </option>
+
+            <option value="nombre">
+                Nombre A-Z
+            </option>
+
+            <option value="stock">
+                Mayor disponibilidad
+            </option>
+
+        </select>
+
+        <select id="filtroPrecio" onchange="aplicarFiltros()">
+
+            <option value="todos">
+                Todos los precios
+            </option>
+
+            <option value="0-10">
+                Menos de Q10
+            </option>
+
+            <option value="10-20">
+                Q10 - Q20
+            </option>
+
+            <option value="20-30">
+                Q20 - Q30
+            </option>
+
+            <option value="30">
+                Más de Q30
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="productos" id="listaProductos"></div>
+
+    <div id="sinResultados" class="sin-resultados">
+        No encontramos productos con esos criterios.
+    </div>
+
+</section>
+
+<section id="ofertas">
+
+    <h2>Combos especiales de hoy</h2>
+
+    <div class="ofertas-grid">
+
+        <div class="oferta">
+
+            <h3>Doble Coffee Bread</h3>
+
+            <p>Dos cafes negros con un pan de manteca</p>
+
+            <p class="precio-anterior">Compra ya</p>
+
+            <p class="precio-oferta">Q7</p>
+
+            <p>Aprovecha ya</p>
+
+            <br>
+
+            <button
+                class="btn-comprar"
+                onclick="agregarDirecto('Doble Coffee Bread',7,140)">
+                Comprar
+            </button>
+
+        </div>
+
+        <div class="oferta">
+
+            <h3>Two Breads Coffee</h3>
+
+            <p>Un cafe con leche con dos tostadas</p>
+
+            <p class="precio-anterior"></p>
+
+            <p class="precio-oferta">Q4.50</p>
+
+            <p>Compra ya</p>
+
+            <br>
+
+            <button
+                class="btn-comprar"
+                onclick="agregarDirecto('Two Breads Coffee',4,50)">
+                Comprar
+            </button>
+
+        </div>
+
+        <div class="oferta">
+
+            <h3>little pastry coffee</h3>
+
+            <p>Una Dona de manjar con un cafe cremora</p>
+
+            <p class="precio-oferta">Q7</p>
+
+            <p>Promoción especial</p>
+
+            <br>
+
+            <button
+                class="btn-comprar"
+                onclick="agregarDirecto('little pastry coffee',7,50)">
+                Comprar
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="favoritos">
+
+    <h2>Mis productos favoritos</h2>
+
+    <div id="listaFavoritos" class="favoritos-container"></div>
+
+</section>
+
+<section id="beneficios">
+
+    <h2>¿Por qué comprar en COFFEEVALLEY</h2>
+
+    <div class="beneficios-grid">
+
+        <div class="beneficio">
+            <div class="icono">🥗</div>
+            <h3>Variedad</h3>
+            <p>
+                Diferentes opciones para complementar
+                tu alimentación diaria.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🏪</div>
+            <h3>Retiro en tienda</h3>
+            <p>
+                Realiza tu pedido en línea
+                y retíralo en el punto de venta.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">💰</div>
+            <h3>Precios</h3>
+            <p>
+                Promociones y descuentos especiales.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🔒</div>
+            <h3>Seguridad</h3>
+            <p>
+                Tus datos se mantienen almacenados
+                localmente en tu navegador.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">⭐</div>
+            <h3>Calidad</h3>
+            <p>
+                Productos pensados para acompañar
+                a toda la familia.
+            </p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">📞</div>
+            <h3>Atención</h3>
+            <p>
+                Puedes comunicarte con nuestra empresa
+                para resolver tus dudas.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="carrito">
+
+    <h2>🛒 Carrito de compras</h2>
+
+    <div class="carrito-container">
+
+        <div id="listaCarrito">
+
+            <p style="text-align:center;">
+                Tu carrito está vacío.
+            </p>
+
+        </div>
+
+        <div class="cupon">
+
+            <input
+                type="text"
+                id="codigoCupon"
+                placeholder="Código de descuento"
+            >
+
+            <button onclick="aplicarCupon()">
+                Aplicar cupón
+            </button>
+
+        </div>
+
+        <div class="resumen">
+
+            <p>
+                Subtotal:
+                Q<span id="subtotal">0.00</span>
+            </p>
+
+            <p>
+                Descuento:
+                -Q<span id="descuento">0.00</span>
+            </p>
+
+            <p>
+                IVA (12%):
+                Q<span id="iva">0.00</span>
+            </p>
+
+            <p class="total">
+                Total:
+                Q<span id="total">0.00</span>
+            </p>
+
+            <div class="retiro-info">
+                🏪 <strong>Retiro en punto de venta</strong>
+                <br>
+                Este sitio no realiza entregas a domicilio.
+                Realiza tu pedido en línea y espera la confirmación
+                para retirarlo en el punto de venta.
+            </div>
+
+        </div>
+
+        <div class="datos-cliente">
+
+            <h3>
+                Datos del cliente y retiro
+            </h3>
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    id="nombreCliente"
+                    placeholder="Nombre completo *"
+                >
+
+                <input
+                    type="text"
+                    id="nitCliente"
+                    placeholder="NIT *"
+                >
+
+                <input
+                    type="tel"
+                    id="telefonoCliente"
+                    placeholder="Teléfono *"
+                >
+
+                <input
+                    type="email"
+                    id="correoCliente"
+                    placeholder="Correo electrónico"
+                >
+
+                <div
+                    class="campo-completo"
+                    style="padding:13px;background:#efebe9;border-radius:7px;">
+                    🏪 <strong>Retiro en punto de venta</strong>
+                </div>
+
+                <select id="metodoPago">
+
+                    <option value="">
+                        Forma de pago *
+                    </option>
+
+                    <option value="Efectivo">
+                        💵 Efectivo
+                    </option>
+
+                    <option value="Tarjeta">
+                        💳 Tarjeta
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-carrito">
+
+            <button
+                class="btn-factura"
+                onclick="generarFactura()">
+                🧾 Confirmar pedido
+            </button>
+
+            <button
+                class="btn-vaciar"
+                onclick="vaciarCarrito()">
+                🗑️ Vaciar carrito
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="pedidos">
+
+    <h2>Mis pedidos</h2>
+
+    <div id="listaPedidos"></div>
+
+</section>
+
+<section id="faq">
+
+    <h2>Preguntas frecuentes</h2>
+
+    <div class="faq-container">
+
+        <details>
+
+            <summary>
+                ¿Realizan entregas a domicilio?
+            </summary>
+
+            <p>
+                No. COFFEEVALLEY no realiza pedidos ni entregas
+                a domicilio. Los pedidos realizados en línea
+                deben retirarse en el punto de venta.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                ¿Dónde retiro mi pedido?
+            </summary>
+
+            <p>
+                Los pedidos realizados en línea son
+                para retiro en el punto de venta.
+                La confirmación del pedido indicará
+                que el pedido está pendiente de retiro.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                ¿Qué métodos de pago tienen?
+            </summary>
+
+            <p>
+                Puedes seleccionar efectivo, tarjeta
+                o transferencia bancaria.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                ¿Puedo modificar la cantidad?
+            </summary>
+
+            <p>
+                Sí. Desde el carrito puedes aumentar
+                o disminuir la cantidad de cada producto.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                ¿Se guarda mi carrito?
+            </summary>
+
+            <p>
+                Sí. El carrito se almacena en
+                localStorage y permanece aunque cierres
+                y vuelvas a abrir la página en el mismo navegador.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+<div class="modal" id="modalFactura">
+
+    <div class="modal-contenido">
+
+        <div class="factura-header">
+
+            <h1>COFFEEVALLEY</h1>
+
+            <h2>CAFE DEL VALLE</h2>
+
+            <p>
+                CONFIRMACIÓN DE PEDIDO
+            </p>
+
+            <p>
+                No.
+                <span id="numeroFactura"></span>
+            </p>
+
+        </div>
+
+        <div class="datos-factura">
+
+            <p>
+                <strong>Cliente:</strong>
+                <span id="facturaNombre"></span>
+            </p>
+
+            <p>
+                <strong>NIT:</strong>
+                <span id="facturaNit"></span>
+            </p>
+
+            <p>
+                <strong>Teléfono:</strong>
+                <span id="facturaTelefono"></span>
+            </p>
+
+            <p>
+                <strong>Retiro:</strong>
+                Punto de venta
+            </p>
+
+            <p>
+                <strong>Forma de pago:</strong>
+                <span id="facturaPago"></span>
+            </p>
+
+            <p>
+                <strong>Fecha:</strong>
+                <span id="facturaFecha"></span>
+            </p>
+
+        </div>
+
+        <table class="tabla-factura">
+
+            <thead>
+
+                <tr>
+
+                    <th>Producto</th>
+
+                    <th>Cant.</th>
+
+                    <th>Precio</th>
+
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="detalleFactura"></tbody>
+
+        </table>
+
+        <div class="totales-factura">
+
+            <p>
+                Subtotal:
+                Q<span id="facturaSubtotal"></span>
+            </p>
+
+            <p>
+                Descuento:
+                -Q<span id="facturaDescuento"></span>
+            </p>
+
+            <p>
+                IVA:
+                Q<span id="facturaIVA"></span>
+            </p>
+
+            <h2>
+                Total:
+                Q<span id="facturaTotal"></span>
+            </h2>
+
+        </div>
+
+        <p style="text-align:center;margin:25px 0;">
+
+            Pedido para retiro en punto de venta.
+            <br>
+            ¡Gracias por comprar en COFFEEVALLEY
+
+        </p>
+
+        <div style="text-align:center;">
+
+            <button
+                class="imprimir"
+                onclick="window.print()">
+                Imprimir
+            </button>
+
+            <button
+                class="cerrar"
+                onclick="cerrarFactura()">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="mensaje"></div>
+
+<footer>
+
+    <h2>Datos de la empresa</h2>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>COFFEEVALLEY</h3>
+
+            <p>
+                CAFE DEL VALLE
+            </p>
+
+            <p>
+                Energía y calidad.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Alumnos y Maestra</h3>
+
+            <p>
+                4To Bachillerato en Computacion
+            </p>
+
+            <p>
+                5To Perito Contador
+            </p>
+
+            <p>
+                Maestra Reyna Seanz
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>🕒 Horario</h3>
+
+            <p>
+                HOY
+            </p>
+
+            <p>
+                10:00 - 1:00 p.m
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 COFFEEVALLE - CAFE DEL VALLE |
+        Todos los derechos reservados.
+
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================================================
+   NUTRI+ - JAVASCRIPT
+========================================================= */
+
+const productos = [
+
+    {
+        id: 1,
+        nombre: "Cafe Negro",
+        categoria: "Bebidas",
+        precio: 3.57,
+        stock: 1000,
+        descripcion: "Café negro, sabor intenso y la energía que necesitas para empezar bien el día.",
+        imagen: "img/cafenegro.png",
+        estrellas: 5,
+        etiqueta: "Popular"
+    },
+
+    {
+        id: 2,
+        nombre: "Cafe Con Leche",
+        categoria: "Bebidas",
+        precio: 3.57,
+        stock: 1100,
+        descripcion: "Cremoso, delicioso y con el toque perfecto de café. ¡Un café con leche que te alegra el día!.",
+        imagen: "img/cafeconleche.png",
+        estrellas: 5,
+        etiqueta: "Oferta"
+    },
+
+    {
+        id: 3,
+        nombre: "Cafe Cremora",
+        categoria: "Bebidas",
+        precio: 4.46,
+        stock: 1000,
+        descripcion: "Café con Cremora: suave, cremoso y delicioso. ¡El sabor perfecto para consentirte en cada sorbo!.",
+        imagen: "img/cafecremora.png",
+        estrellas: 5,
+        etiqueta: "Oferta"
+    },
+
+    {
+        id: 4,
+        nombre: "Cafe Frio",
+        categoria: "Bebidas",
+        precio: 4.46,
+        stock: 1000,
+        descripcion: "El sabor que necesitas, bien frío. ¡Prueba nuestro café frío y despierta tus sentidos!.",
+        imagen: "img/cafefrio.png",
+        estrellas: 4,
+        etiqueta: "2x1"
+    },
+
+    {
+        id: 5,
+        nombre: "Cafe Vainilla",
+        categoria: "Bebidas",
+        precio: 5.36,
+        stock: 720,
+        descripcion: "Café de vainilla: suave, aromático y delicioso. ¡Un toque dulce que hace cada sorbo irresistible!.",
+        imagen: "img/cafevainilla.png",
+        estrellas: 5,
+        etiqueta: "Oferta"
+    },
+
+    {
+        id: 6,
+        nombre: "Pan De Manteca",
+        categoria: "Granolas",
+        precio: 2,
+        stock: 1350,
+        descripcion: "Suave, esponjoso y con ese sabor casero que encanta.",
+        imagen: "img/pandemanteca.jpg",
+        estrellas: 5,
+        etiqueta: "Nuevo"
+    },
+
+    {
+        id: 7,
+        nombre: "Dona",
+        categoria: "Snacks",
+        precio: 4,
+        stock: 950,
+        descripcion: "Suave, delicioso y lleno de sabor.",
+        imagen: "img/submarino.jpg",
+        estrellas: 4,
+        etiqueta: ""
+    },
+
+    {
+        id: 8,
+        nombre: "Pan Frances",
+        categoria: "Cereales",
+        precio: 2,
+        stock: 820,
+        descripcion: "Dorado, crujiente y perfecto para tu café.",
+        imagen: "img/panfrances.jfif",
+        estrellas: 5,
+        etiqueta: ""
+    },
+
+    {
+        id: 9,
+        nombre: "Pan Tostado",
+        categoria: "Granolas",
+        precio: 2,
+        stock: 500,
+        descripcion: "Crujiente, doradito y perfecto con tu café.",
+        imagen: "img/tostadas.jpg",
+        estrellas: 5,
+        etiqueta: "Premium"
+    },
+
+    {
+        id: 10,
+        nombre: "Dona De Manjar",
+        categoria: "Snacks",
+        precio: 4.46,
+        stock: 430,
+        descripcion: "El acompañamiento perfecto para tu café.",
+        imagen: "img/panpie.jpg",
+        estrellas: 4,
+        etiqueta: ""
+    },
+
+    {
+        id: 11,
+        nombre: "Chocolate",
+        categoria: "Barras",
+        precio: 1.50,
+        stock: 680,
+        descripcion: "Chocolate Kisses para disfrutar.",
+        imagen: "img/kisseschocolates.png",
+        estrellas: 5,
+        etiqueta: ""
+    },
+
+];
+
+let carrito =
+    JSON.parse(
+        localStorage.getItem("nutri_carrito")
+    ) || [];
+
+let favoritos =
+    JSON.parse(
+        localStorage.getItem("nutri_favoritos")
+    ) || [];
+
+let pedidos =
+    JSON.parse(
+        localStorage.getItem("nutri_pedidos")
+    ) || [];
+
+let categoriaActual = "Todos";
+let descuentoActual = 0;
+let ultimoPedido = null;
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        renderizarProductos();
+        renderizarCarrito();
+        renderizarFavoritos();
+        renderizarPedidos();
+        actualizarContador();
+        iniciarContadorOferta();
+
+    }
+);
+
+
+/* =========================================================
+   GUARDAR DATOS
+========================================================= */
+
+function guardarDatos() {
+
+    localStorage.setItem(
+        "nutri_carrito",
+        JSON.stringify(carrito)
+    );
+
+    localStorage.setItem(
+        "nutri_favoritos",
+        JSON.stringify(favoritos)
+    );
+
+    localStorage.setItem(
+        "nutri_pedidos",
+        JSON.stringify(pedidos)
+    );
+
+}
+
+
+/* =========================================================
+   MENSAJES
+========================================================= */
+
+function mostrarMensaje(texto) {
+
+    const mensaje =
+        document.getElementById("mensaje");
+
+    mensaje.textContent = texto;
+    mensaje.style.display = "block";
+
+    clearTimeout(window.mensajeTimeout);
+
+    window.mensajeTimeout =
+        setTimeout(
+            function() {
+
+                mensaje.style.display = "none";
+
+            },
+            3000
+        );
+
+}
+
+
+/* =========================================================
+   PRODUCTOS
+========================================================= */
+
+function renderizarProductos(lista = productos) {
+
+    const contenedor =
+        document.getElementById(
+            "listaProductos"
+        );
+
+    const sinResultados =
+        document.getElementById(
+            "sinResultados"
+        );
+
+    contenedor.innerHTML = "";
+
+    if (lista.length === 0) {
+
+        sinResultados.style.display = "block";
+        return;
+
+    }
+
+    sinResultados.style.display = "none";
+
+    lista.forEach(producto => {
+
+        const favorito =
+            favoritos.includes(producto.id);
+
+        let claseStock = "alto";
+        let textoStock = "Disponible";
+
+        if (producto.stock < 300) {
+
+            claseStock = "bajo";
+            textoStock = "Pocas unidades";
+
+        }
+
+        else if (producto.stock < 700) {
+
+            claseStock = "medio";
+            textoStock = "Disponibilidad media";
+
+        }
+
+        const estrellas =
+            "★".repeat(producto.estrellas) +
+            "☆".repeat(
+                5 - producto.estrellas
+            );
+
+        const card =
+            document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <div class="imagen-producto">
+
+                <img
+                    src="${producto.imagen}"
+                    alt="${producto.nombre}"
+                >
+
+                ${
+                    producto.etiqueta
+                    ?
+                    `<span class="etiqueta">
+                        ${producto.etiqueta}
+                    </span>`
+                    :
+                    ""
+                }
+
+                <button
+                    class="favorito"
+                    onclick="toggleFavorito(${producto.id})"
+                    title="Agregar a favoritos"
+                >
+                    ${favorito ? "❤️" : "🤍"}
+                </button>
+
+            </div>
+
+            <div class="contenido-card">
+
+                <h3>
+                    ${producto.nombre}
+                </h3>
+
+                <p class="descripcion">
+                    ${producto.descripcion}
+                </p>
+
+                <div class="estrellas">
+                    ${estrellas}
+                </div>
+
+                <div class="precio">
+                    Q${producto.precio.toFixed(2)}
+                </div>
+
+                <div class="stock ${claseStock}">
+                    ${textoStock}
+                    (${producto.stock} unidades)
+                </div>
+
+                <div>
+
+                    <input
+                        type="number"
+                        class="cantidad"
+                        id="cantidad-${producto.id}"
+                        min="1"
+                        max="${producto.stock}"
+                        value="1"
+                    >
+
+                    <button
+                        class="btn-comprar"
+                        onclick="agregarAlCarrito(${producto.id})"
+                    >
+                        🛒 Agregar
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        contenedor.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+function seleccionarCategoria(
+    categoria,
+    boton
+) {
+
+    categoriaActual = categoria;
+
+    document
+        .querySelectorAll(".categoria-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("activa");
+
+        });
+
+    boton.classList.add("activa");
+
+    aplicarFiltros();
+
+}
+
+
+function aplicarFiltros() {
+
+    const busqueda =
+        document
+            .getElementById("buscador")
+            .value
+            .toLowerCase()
+            .trim();
+
+    const orden =
+        document.getElementById(
+            "orden"
+        ).value;
+
+    const filtroPrecio =
+        document.getElementById(
+            "filtroPrecio"
+        ).value;
+
+    let lista =
+        productos.filter(producto => {
+
+            const coincideCategoria =
+                categoriaActual === "Todos" ||
+                producto.categoria === categoriaActual;
+
+            const coincideBusqueda =
+                producto.nombre
+                    .toLowerCase()
+                    .includes(busqueda) ||
+
+                producto.descripcion
+                    .toLowerCase()
+                    .includes(busqueda) ||
+
+                producto.categoria
+                    .toLowerCase()
+                    .includes(busqueda);
+
+            let coincidePrecio = true;
+
+            if (filtroPrecio === "0-10") {
+
+                coincidePrecio =
+                    producto.precio < 10;
+
+            }
+
+            if (filtroPrecio === "10-20") {
+
+                coincidePrecio =
+                    producto.precio >= 10 &&
+                    producto.precio <= 20;
+
+            }
+
+            if (filtroPrecio === "20-30") {
+
+                coincidePrecio =
+                    producto.precio > 20 &&
+                    producto.precio <= 30;
+
+            }
+
+            if (filtroPrecio === "30") {
+
+                coincidePrecio =
+                    producto.precio > 30;
+
+            }
+
+            return (
+                coincideCategoria &&
+                coincideBusqueda &&
+                coincidePrecio
+            );
+
+        });
+
+    if (orden === "menor") {
+
+        lista.sort(
+            (a,b) =>
+                a.precio - b.precio
+        );
+
+    }
+
+    if (orden === "mayor") {
+
+        lista.sort(
+            (a,b) =>
+                b.precio - a.precio
+        );
+
+    }
+
+    if (orden === "nombre") {
+
+        lista.sort(
+            (a,b) =>
+                a.nombre.localeCompare(
+                    b.nombre
+                )
+        );
+
+    }
+
+    if (orden === "stock") {
+
+        lista.sort(
+            (a,b) =>
+                b.stock - a.stock
+        );
+
+    }
+
+    renderizarProductos(lista);
+
+}
+
+
+/* =========================================================
+   CARRITO
+========================================================= */
+
+function agregarAlCarrito(id) {
+
+    const producto =
+        productos.find(
+            p => p.id === id
+        );
+
+    if (!producto) return;
+
+    const input =
+        document.getElementById(
+            `cantidad-${id}`
+        );
+
+    let cantidad =
+        parseInt(input.value) || 1;
+
+    if (cantidad < 1) {
+        cantidad = 1;
+    }
+
+    if (cantidad > producto.stock) {
+
+        cantidad = producto.stock;
+
+        mostrarMensaje(
+            "No hay suficiente stock disponible."
+        );
+
+    }
+
+    const existente =
+        carrito.find(
+            item => item.id === id
+        );
+
+    if (existente) {
+
+        if (
+            existente.cantidad +
+            cantidad >
+            producto.stock
+        ) {
+
+            existente.cantidad =
+                producto.stock;
+
+        }
+
+        else {
+
+            existente.cantidad += cantidad;
+
+        }
+
+    }
+
+    else {
+
+        carrito.push({
+
+            id: producto.id,
+            nombre: producto.nombre,
+            precio: producto.precio,
+            cantidad: cantidad
+
+        });
+
+    }
+
+    guardarDatos();
+    renderizarCarrito();
+    actualizarContador();
+
+    mostrarMensaje(
+        `${producto.nombre} agregado al carrito.`
+    );
+
+}
+
+
+function agregarDirecto(
+    nombre,
+    precio,
+    stock
+) {
+
+    const producto =
+        productos.find(
+            p => p.nombre === nombre
+        );
+
+    if (producto) {
+
+        agregarAlCarrito(
+            producto.id
+        );
+
+        return;
+
+    }
+
+    const existente =
+        carrito.find(
+            item => item.nombre === nombre
+        );
+
+    if (existente) {
+
+        if (
+            existente.cantidad < stock
+        ) {
+
+            existente.cantidad++;
+
+        }
+
+    }
+
+    else {
+
+        carrito.push({
+
+            id: Date.now(),
+            nombre: nombre,
+            precio: precio,
+            cantidad: 1
+
+        });
+
+    }
+
+    guardarDatos();
+    renderizarCarrito();
+    actualizarContador();
+
+    mostrarMensaje(
+        `${nombre} agregado al carrito.`
+    );
+
+}
+
+
+function cambiarCantidad(
+    index,
+    cambio
+) {
+
+    if (!carrito[index]) return;
+
+    const producto =
+        productos.find(
+            p =>
+                p.id ===
+                carrito[index].id
+        );
+
+    carrito[index].cantidad += cambio;
+
+    if (
+        producto &&
+        carrito[index].cantidad >
+        producto.stock
+    ) {
+
+        carrito[index].cantidad =
+            producto.stock;
+
+        mostrarMensaje(
+            "Has alcanzado el máximo de stock disponible."
+        );
+
+    }
+
+    if (
+        carrito[index].cantidad <= 0
+    ) {
+
+        carrito.splice(
+            index,
+            1
+        );
+
+    }
+
+    guardarDatos();
+    renderizarCarrito();
+    actualizarContador();
+
+}
+
+
+function eliminarDelCarrito(index) {
+
+    if (!carrito[index]) return;
+
+    const nombre =
+        carrito[index].nombre;
+
+    carrito.splice(
+        index,
+        1
+    );
+
+    guardarDatos();
+    renderizarCarrito();
+    actualizarContador();
+
+    mostrarMensaje(
+        `${nombre} eliminado del carrito.`
+    );
+
+}
+
+
+function renderizarCarrito() {
+
+    const contenedor =
+        document.getElementById(
+            "listaCarrito"
+        );
+
+    if (carrito.length === 0) {
+
+        contenedor.innerHTML = `
+
+            <p style="text-align:center;">
+                Tu carrito está vacío.
+            </p>
+
+        `;
+
+        actualizarTotales();
+
+        return;
+
+    }
+
+    contenedor.innerHTML = "";
+
+    carrito.forEach(
+        (item, index) => {
+
+            const total =
+                item.precio *
+                item.cantidad;
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "producto-carrito";
+
+            div.innerHTML = `
+
+                <div>
+
+                    <h4>
+                        ${item.nombre}
+                    </h4>
+
+                    <p>
+                        Q${item.precio.toFixed(2)}
+                        por unidad
+                    </p>
+
+                </div>
+
+                <div class="controles">
+
+                    <button
+                        onclick="cambiarCantidad(${index}, -1)"
+                    >
+                        −
+                    </button>
+
+                    <strong>
+                        ${item.cantidad}
+                    </strong>
+
+                    <button
+                        onclick="cambiarCantidad(${index}, 1)"
+                    >
+                        +
+                    </button>
+
+                    <button
+                        class="eliminar"
+                        onclick="eliminarDelCarrito(${index})"
+                    >
+                        🗑️
+                    </button>
+
+                </div>
+
+                <strong>
+                    Q${total.toFixed(2)}
+                </strong>
+
+            `;
+
+            contenedor.appendChild(div);
+
+        }
+    );
+
+    actualizarTotales();
+
+}
+
+
+function actualizarContador() {
+
+    const cantidad =
+        carrito.reduce(
+            (total, item) =>
+                total + item.cantidad,
+            0
+        );
+
+    document.getElementById(
+        "contador"
+    ).textContent = cantidad;
+
+}
+
+
+function calcularSubtotal() {
+
+    return carrito.reduce(
+        (total, item) =>
+            total +
+            item.precio *
+            item.cantidad,
+        0
+    );
+
+}
+
+
+function calcularDescuento(
+    subtotal
+) {
+
+    return (
+        subtotal *
+        descuentoActual
+    );
+
+}
+
+
+function actualizarTotales() {
+
+    const subtotal =
+        calcularSubtotal();
+
+    const descuento =
+        calcularDescuento(
+            subtotal
+        );
+
+    const baseIVA =
+        subtotal - descuento;
+
+    const iva =
+        baseIVA * 0.12;
+
+    const total =
+        baseIVA + iva;
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        subtotal.toFixed(2);
+
+    document.getElementById(
+        "descuento"
+    ).textContent =
+        descuento.toFixed(2);
+
+    document.getElementById(
+        "iva"
+    ).textContent =
+        iva.toFixed(2);
+
+    document.getElementById(
+        "total"
+    ).textContent =
+        total.toFixed(2);
+
+}
+
+
+/* =========================================================
+   CUPONES
+========================================================= */
+
+function aplicarCupon() {
+
+    const codigo =
+        document
+            .getElementById(
+                "codigoCupon"
+            )
+            .value
+            .trim()
+            .toUpperCase();
+
+    if (!codigo) {
+
+        mostrarMensaje(
+            "Ingresa un código de cupón."
+        );
+
+        return;
+
+    }
+
+    if (codigo === "NUTRI10") {
+
+        descuentoActual = 0.10;
+
+        mostrarMensaje(
+            "Cupón NUTRI10 aplicado: 10% de descuento."
+        );
+
+    }
+
+    else if (codigo === "NUTRI20") {
+
+        descuentoActual = 0.20;
+
+        mostrarMensaje(
+            "Cupón NUTRI20 aplicado: 20% de descuento."
+        );
+
+    }
+
+    else if (codigo === "NUTRIPLUS") {
+
+        descuentoActual = 0.15;
+
+        mostrarMensaje(
+            "Cupón NUTRIPLUS aplicado: 15% de descuento."
+        );
+
+    }
+
+    else {
+
+        descuentoActual = 0;
+
+        mostrarMensaje(
+            "El código ingresado no es válido."
+        );
+
+    }
+
+    actualizarTotales();
+
+}
+
+
+function vaciarCarrito() {
+
+    if (carrito.length === 0) {
+
+        mostrarMensaje(
+            "El carrito ya está vacío."
+        );
+
+        return;
+
+    }
+
+    const confirmar =
+        confirm(
+            "¿Seguro que deseas vaciar el carrito?"
+        );
+
+    if (!confirmar) return;
+
+    carrito = [];
+    descuentoActual = 0;
+
+    document.getElementById(
+        "codigoCupon"
+    ).value = "";
+
+    guardarDatos();
+    renderizarCarrito();
+    actualizarContador();
+
+    mostrarMensaje(
+        "Carrito vaciado."
+    );
+
+}
+
+
+/* =========================================================
+   FAVORITOS
+========================================================= */
+
+function toggleFavorito(id) {
+
+    const posicion =
+        favoritos.indexOf(id);
+
+    if (posicion === -1) {
+
+        favoritos.push(id);
+
+        mostrarMensaje(
+            "Producto agregado a favoritos ❤️"
+        );
+
+    }
+
+    else {
+
+        favoritos.splice(
+            posicion,
+            1
+        );
+
+        mostrarMensaje(
+            "Producto eliminado de favoritos."
+        );
+
+    }
+
+    guardarDatos();
+
+    renderizarProductos();
+    renderizarFavoritos();
+
+}
+
+
+function renderizarFavoritos() {
+
+    const contenedor =
+        document.getElementById(
+            "listaFavoritos"
+        );
+
+    if (favoritos.length === 0) {
+
+        contenedor.innerHTML = `
+
+            <p style="text-align:center;">
+                Todavía no tienes productos favoritos.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+    contenedor.innerHTML = "";
+
+    favoritos.forEach(id => {
+
+        const producto =
+            productos.find(
+                p => p.id === id
+            );
+
+        if (!producto) return;
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "favorito-item";
+
+        div.innerHTML = `
+
+            <div>
+
+                <strong>
+                    ❤️ ${producto.nombre}
+                </strong>
+
+                <p>
+                    Q${producto.precio.toFixed(2)}
+                </p>
+
+            </div>
+
+            <div>
+
+                <button
+                    onclick="agregarDirecto(
+                        '${producto.nombre.replace(/'/g, "\\'")}',
+                        ${producto.precio},
+                        ${producto.stock}
+                    )"
+                >
+                    🛒 Agregar
+                </button>
+
+                <button
+                    onclick="toggleFavorito(${producto.id})"
+                >
+                    ❌
+                </button>
+
+            </div>
+
+        `;
+
+        contenedor.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   PEDIDOS
+========================================================= */
+
+function renderizarPedidos() {
+
+    const contenedor =
+        document.getElementById(
+            "listaPedidos"
+        );
+
+    if (pedidos.length === 0) {
+
+        contenedor.innerHTML = `
+
+            <p style="text-align:center;">
+                Todavía no tienes pedidos registrados.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+    contenedor.innerHTML = "";
+
+    [...pedidos]
+        .reverse()
+        .forEach(pedido => {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "pedido";
+
+            const productosTexto =
+                pedido.productos
+                    .map(
+                        item =>
+                            `${item.nombre} x${item.cantidad}`
+                    )
+                    .join(", ");
+
+            const pedidoRecibido =
+                pedido.estado ===
+                "Pedido recibido";
+
+            div.innerHTML = `
+
+                <div class="pedido-header">
+
+                    <strong>
+                        Pedido #${pedido.numero}
+                    </strong>
+
+                    <span class="${
+                        pedidoRecibido
+                        ?
+                        "pedido-recibido"
+                        :
+                        "estado"
+                    }">
+
+                        ${pedido.estado}
+
+                    </span>
+
+                </div>
+
+                <p>
+                    <strong>Fecha del pedido:</strong>
+                    ${pedido.fecha}
+                </p>
+
+                <p>
+                    <strong>Cliente:</strong>
+                    ${pedido.cliente.nombre}
+                </p>
+
+                <p>
+                    <strong>Retiro:</strong>
+                    Punto de venta
+                </p>
+
+                <p>
+                    <strong>Pago:</strong>
+                    ${pedido.cliente.metodoPago}
+                </p>
+
+                <p>
+                    <strong>Productos:</strong>
+                    ${productosTexto}
+                </p>
+
+                <p>
+                    <strong>Total:</strong>
+                    Q${pedido.total.toFixed(2)}
+                </p>
+
+                ${
+                    pedidoRecibido &&
+                    pedido.fechaRecibido
+                    ?
+                    `
+                    <p>
+                        <strong>Fecha de recepción:</strong>
+                        ${pedido.fechaRecibido}
+                    </p>
+                    `
+                    :
+                    ""
+                }
+
+                ${
+                    !pedidoRecibido
+                    ?
+                    `
+                    <button
+                        class="btn-recibido"
+                        onclick="confirmarPedidoRecibido('${pedido.numero}')"
+                    >
+                        ✅ Confirmar pedido recibido
+                    </button>
+                    `
+                    :
+                    `
+                    <div class="confirmacion-recibido">
+                        ✅ Este pedido ya fue confirmado como recibido.
+                    </div>
+                    `
+                }
+
+            `;
+
+            contenedor.appendChild(div);
+
+        });
+
+}
+
+
+/* =========================================================
+   CONFIRMAR PEDIDO RECIBIDO
+========================================================= */
+
+function confirmarPedidoRecibido(
+    numeroPedido
+) {
+
+    const pedido =
+        pedidos.find(
+            p =>
+                p.numero ===
+                numeroPedido
+        );
+
+    if (!pedido) {
+
+        mostrarMensaje(
+            "No se encontró el pedido."
+        );
+
+        return;
+
+    }
+
+    if (
+        pedido.estado ===
+        "Pedido recibido"
+    ) {
+
+        mostrarMensaje(
+            "Este pedido ya fue confirmado."
+        );
+
+        return;
+
+    }
+
+    const confirmar =
+        confirm(
+            `¿Confirmas que recibiste el pedido #${numeroPedido}?`
+        );
+
+    if (!confirmar) {
+        return;
+    }
+
+    pedido.estado =
+        "Pedido recibido";
+
+    pedido.fechaRecibido =
+        new Date().toLocaleString(
+            "es-GT"
+        );
+
+    guardarDatos();
+
+    renderizarPedidos();
+
+    mostrarMensaje(
+        "✅ Pedido confirmado como recibido."
+    );
+
+}
+
+
+/* =========================================================
+   DATOS DEL CLIENTE
+========================================================= */
+
+function obtenerDatosCliente() {
+
+    const nombre =
+        document
+            .getElementById(
+                "nombreCliente"
+            )
+            .value
+            .trim();
+
+    const nit =
+        document
+            .getElementById(
+                "nitCliente"
+            )
+            .value
+            .trim();
+
+    const telefono =
+        document
+            .getElementById(
+                "telefonoCliente"
+            )
+            .value
+            .trim();
+
+    const correo =
+        document
+            .getElementById(
+                "correoCliente"
+            )
+            .value
+            .trim();
+
+    const metodoPago =
+        document
+            .getElementById(
+                "metodoPago"
+            )
+            .value;
+
+    if (!nombre) {
+
+        mostrarMensaje(
+            "Ingresa el nombre completo."
+        );
+
+        return null;
+
+    }
+
+    if (!nit) {
+
+        mostrarMensaje(
+            "Ingresa el NIT."
+        );
+
+        return null;
+
+    }
+
+    if (!telefono) {
+
+        mostrarMensaje(
+            "Ingresa el teléfono."
+        );
+
+        return null;
+
+    }
+
+    if (!metodoPago) {
+
+        mostrarMensaje(
+            "Selecciona la forma de pago."
+        );
+
+        return null;
+
+    }
+
+    return {
+
+        nombre,
+        nit,
+        telefono,
+        correo,
+        puntoRetiro:
+            "Punto de venta",
+        metodoPago
+
+    };
+
+}
+
+
+/* =========================================================
+   GENERAR PEDIDO
+========================================================= */
+
+function generarFactura() {
+
+    if (carrito.length === 0) {
+
+        mostrarMensaje(
+            "Tu carrito está vacío."
+        );
+
+        return;
+
+    }
+
+    const cliente =
+        obtenerDatosCliente();
+
+    if (!cliente) return;
+
+    const subtotal =
+        calcularSubtotal();
+
+    const descuento =
+        calcularDescuento(
+            subtotal
+        );
+
+    const baseIVA =
+        subtotal - descuento;
+
+    const iva =
+        baseIVA * 0.12;
+
+    const total =
+        baseIVA + iva;
+
+    const numero =
+        "NP-" +
+        Date.now()
+            .toString()
+            .slice(-8);
+
+    const fecha =
+        new Date().toLocaleString(
+            "es-GT"
+        );
+
+    const pedido = {
+
+        numero,
+
+        fecha,
+
+        estado:
+            "Pendiente de retiro",
+
+        cliente,
+
+        productos:
+            JSON.parse(
+                JSON.stringify(carrito)
+            ),
+
+        subtotal,
+
+        descuento,
+
+        iva,
+
+        total,
+
+        fechaRecibido: null
+
+    };
+
+    pedidos.push(pedido);
+
+    ultimoPedido = pedido;
+
+    guardarDatos();
+
+    mostrarFactura(pedido);
+
+    carrito = [];
+
+    descuentoActual = 0;
+
+    document.getElementById(
+        "codigoCupon"
+    ).value = "";
+
+    guardarDatos();
+
+    renderizarCarrito();
+
+    actualizarContador();
+
+    renderizarPedidos();
+
+}
+
+
+/* =========================================================
+   FACTURA
+========================================================= */
+
+function mostrarFactura(pedido) {
+
+    document.getElementById(
+        "numeroFactura"
+    ).textContent =
+        pedido.numero;
+
+    document.getElementById(
+        "facturaNombre"
+    ).textContent =
+        pedido.cliente.nombre;
+
+    document.getElementById(
+        "facturaNit"
+    ).textContent =
+        pedido.cliente.nit;
+
+    document.getElementById(
+        "facturaTelefono"
+    ).textContent =
+        pedido.cliente.telefono;
+
+    document.getElementById(
+        "facturaPago"
+    ).textContent =
+        pedido.cliente.metodoPago;
+
+    document.getElementById(
+        "facturaFecha"
+    ).textContent =
+        pedido.fecha;
+
+    const detalle =
+        document.getElementById(
+            "detalleFactura"
+        );
+
+    detalle.innerHTML = "";
+
+    pedido.productos.forEach(
+        item => {
+
+            const fila =
+                document.createElement(
+                    "tr"
+                );
+
+            const totalProducto =
+                item.precio *
+                item.cantidad;
+
+            fila.innerHTML = `
+
+                <td>
+                    ${item.nombre}
+                </td>
+
+                <td>
+                    ${item.cantidad}
+                </td>
+
+                <td>
+                    Q${item.precio.toFixed(2)}
+                </td>
+
+                <td>
+                    Q${totalProducto.toFixed(2)}
+                </td>
+
+            `;
+
+            detalle.appendChild(fila);
+
+        }
+    );
+
+    document.getElementById(
+        "facturaSubtotal"
+    ).textContent =
+        pedido.subtotal.toFixed(2);
+
+    document.getElementById(
+        "facturaDescuento"
+    ).textContent =
+        pedido.descuento.toFixed(2);
+
+    document.getElementById(
+        "facturaIVA"
+    ).textContent =
+        pedido.iva.toFixed(2);
+
+    document.getElementById(
+        "facturaTotal"
+    ).textContent =
+        pedido.total.toFixed(2);
+
+    document.getElementById(
+        "modalFactura"
+    ).style.display =
+        "block";
+
+}
+
+
+function cerrarFactura() {
+
+    document.getElementById(
+        "modalFactura"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =========================================================
+   CERRAR MODAL
+========================================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "modalFactura"
+            );
+
+        if (
+            event.target === modal
+        ) {
+
+            cerrarFactura();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CONTADOR DE OFERTA
+========================================================= */
+
+function iniciarContadorOferta() {
+
+    function actualizar() {
+
+        const ahora =
+            new Date();
+
+        const fin =
+            new Date();
+
+        fin.setHours(
+            23,
+            59,
+            59,
+            999
+        );
+
+        let diferencia =
+            fin - ahora;
+
+        if (diferencia < 0) {
+            diferencia = 0;
+        }
+
+        const horas =
+            Math.floor(
+                diferencia /
+                (1000 * 60 * 60)
+            );
+
+        const minutos =
+            Math.floor(
+                (
+                    diferencia %
+                    (1000 * 60 * 60)
+                ) /
+                (1000 * 60)
+            );
+
+        const segundos =
+            Math.floor(
+                (
+                    diferencia %
+                    (1000 * 60)
+                ) /
+                1000
+            );
+
+        document.getElementById(
+            "contadorOferta"
+        ).textContent =
+
+            String(horas)
+                .padStart(2,"0")
+            + ":" +
+
+            String(minutos)
+                .padStart(2,"0")
+            + ":" +
+
+            String(segundos)
+                .padStart(2,"0");
+
+    }
+
+    actualizar();
+
+    setInterval(
+        actualizar,
+        1000
+    );
+
+}
+
+
+/* =========================================================
+   ESCAPE PARA CERRAR FACTURA
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            cerrarFactura();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```

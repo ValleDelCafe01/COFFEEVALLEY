@@ -1,0 +1,1002 @@
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f1ee;
+    color: #3e2723;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background:
+        linear-gradient(135deg, rgba(62,39,35,.96), rgba(121,85,72,.94)),
+        url("img/granosdecafe.jfif");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 55px 20px 40px;
+}
+
+header h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    margin-bottom: 8px;
+}
+
+header h2 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+.header-info {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-badge {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 10px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.busqueda {
+    margin: 28px auto 0;
+    max-width: 650px;
+    display: flex;
+    gap: 8px;
+}
+
+.busqueda input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 9px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.busqueda button {
+    padding: 15px 22px;
+    background: #795548;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.busqueda button:hover {
+    background: #5d4037;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    background: #6d4c41;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 4px;
+}
+
+nav a:hover {
+    color: #d7ccc8;
+}
+
+.nav-cart {
+    background: #3e2723;
+    padding: 8px 14px !important;
+    border-radius: 20px;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section {
+    padding: 65px 25px;
+}
+
+section h2 {
+    text-align: center;
+    color: #5d4037;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+/* =========================
+   INICIO
+========================= */
+
+#inicio {
+    background:
+        linear-gradient(rgba(239,235,233,.93), rgba(239,235,233,.93)),
+        url("img/granosdecafe2.jfif");
+    background-size: cover;
+    text-align: center;
+}
+
+#inicio h2 {
+    font-size: 38px;
+}
+
+#inicio p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.boton-principal {
+    display: inline-block;
+    margin-top: 25px;
+    background: #795548;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton-principal:hover {
+    background: #5d4037;
+}
+
+.benefit-row {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.benefit-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.benefit-box span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+.categorias {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.categoria-btn {
+    border: 2px solid #795548;
+    color: #795548;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.categoria-btn:hover,
+.categoria-btn.activa {
+    background: #795548;
+    color: white;
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.filtros {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filtros select {
+    padding: 12px 15px;
+    border: 1px solid #bcaaa4;
+    border-radius: 8px;
+    background: white;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.productos {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    transition: .25s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 25px rgba(0,0,0,.18);
+}
+
+.imagen-producto {
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+}
+
+.etiqueta {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: #795548;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.favorito {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    font-size: 21px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.contenido-card {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #6d4c41;
+    min-height: 48px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+.precio {
+    font-size: 25px;
+    color: #5d4037;
+    font-weight: bold;
+    margin: 13px 0 5px;
+}
+
+.precio-tachado {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 14px;
+}
+
+.estrellas {
+    color: #a1887f;
+    margin: 8px;
+}
+
+.stock {
+    font-size: 13px;
+    margin: 9px;
+    font-weight: bold;
+}
+
+.stock.alto {
+    color: #6d4c41;
+}
+
+.stock.medio {
+    color: #8d6e63;
+}
+
+.stock.bajo {
+    color: #8d4f45;
+}
+
+.cantidad {
+    width: 75px;
+    padding: 9px;
+    border: 1px solid #bcaaa4;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.btn-comprar {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.btn-comprar:hover {
+    background: #4e342e;
+}
+
+.sin-resultados {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    font-size: 20px;
+}
+
+/* =========================
+   OFERTAS
+========================= */
+
+#ofertas {
+    background: #efebe9;
+}
+
+.contador-oferta {
+    max-width: 700px;
+    margin: -10px auto 30px;
+    text-align: center;
+    background: #795548;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.ofertas-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.oferta {
+    background: white;
+    border: 3px solid #8d6e63;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.oferta h3 {
+    color: #6d4c41;
+    margin: 10px 0;
+}
+
+.descuento {
+    display: inline-block;
+    background: #795548;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.precio-anterior {
+    text-decoration: line-through;
+    color: #777;
+    margin-top: 15px;
+}
+
+.precio-oferta {
+    font-size: 32px;
+    color: #5d4037;
+    font-weight: bold;
+    margin: 8px;
+}
+
+/* =========================
+   FAVORITOS
+========================= */
+
+#favoritos {
+    background: white;
+}
+
+.favoritos-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.favorito-item {
+    background: #f5f1ee;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorito-item button {
+    border: none;
+    background: #795548;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/* =========================
+   CARRITO
+========================= */
+
+#carrito {
+    background: #efebe9;
+}
+
+.carrito-container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+
+.producto-carrito {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #ddd;
+    padding: 17px 0;
+}
+
+.producto-carrito h4 {
+    color: #6d4c41;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.controles button {
+    border: none;
+    background: #795548;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 5px;
+}
+
+.controles .eliminar {
+    background: #795548;
+}
+
+.resumen {
+    margin-top: 25px;
+    border-top: 2px solid #6d4c41;
+    padding-top: 20px;
+    text-align: right;
+}
+
+.resumen p {
+    font-size: 18px;
+    margin: 8px;
+}
+
+.total {
+    font-size: 29px !important;
+    font-weight: bold;
+    color: #5d4037;
+}
+
+.retiro-info {
+    margin-top: 15px;
+    padding: 14px;
+    background: #efebe9;
+    border-radius: 9px;
+    text-align: left;
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.datos-cliente {
+    margin-top: 30px;
+    padding: 25px;
+    background: #fafafa;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.datos-cliente h3 {
+    color: #6d4c41;
+    margin-bottom: 17px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #6d4c41;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.acciones-carrito {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.btn-factura {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.btn-vaciar {
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    margin: 5px;
+}
+
+/* =========================
+   PEDIDOS
+========================= */
+
+#pedidos {
+    background: white;
+}
+
+.pedido {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    background: #fafafa;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.estado {
+    color: white;
+    background: #6d4c41;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.pedido-recibido {
+    color: white;
+    background: #2e7d32;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.btn-recibido {
+    margin-top: 15px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-recibido:hover {
+    background: #1b5e20;
+    transform: translateY(-1px);
+}
+
+.confirmacion-recibido {
+    margin-top: 15px;
+    padding: 12px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* =========================
+   BENEFICIOS
+========================= */
+
+#beneficios {
+    background: #f5f1ee;
+}
+
+.beneficios-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.beneficio {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.beneficio .icono {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+#faq {
+    background: #e8e0dc;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    background: white;
+    padding: 18px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+summary {
+    font-weight: bold;
+    color: #6d4c41;
+}
+
+details p {
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.modal-contenido {
+    max-width: 760px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.factura-header {
+    text-align: center;
+    border-bottom: 2px solid #6d4c41;
+    padding-bottom: 20px;
+}
+
+.factura-header h1 {
+    color: #6d4c41;
+}
+
+.datos-factura {
+    margin: 20px 0;
+    line-height: 1.9;
+}
+
+.tabla-factura {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-factura th,
+.tabla-factura td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.tabla-factura th {
+    background: #6d4c41;
+    color: white;
+}
+
+.totales-factura {
+    margin-top: 20px;
+    text-align: right;
+    line-height: 2;
+}
+
+.cerrar {
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+}
+
+.imprimir {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin-right: 8px;
+}
+
+/* =========================
+   MENSAJE
+========================= */
+
+#mensaje {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    max-width: 350px;
+    background: #6d4c41;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 9px;
+    display: none;
+    z-index: 9000;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #3e2723;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #d7ccc8;
+}
+
+.copyright {
+    margin-top: 30px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    padding-top: 20px;
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .modal-contenido,
+    .modal-contenido * {
+        visibility: visible;
+    }
+
+    .modal-contenido {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .cerrar,
+    .imprimir {
+        display: none;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    .productos,
+    .ofertas-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .benefit-row,
+    .beneficios-grid,
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    nav {
+        position: relative;
+    }
+
+    .busqueda {
+        flex-direction: column;
+    }
+
+    .productos,
+    .ofertas-grid,
+    .benefit-row,
+    .beneficios-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .producto-carrito {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .carrito-container {
+        padding: 18px;
+    }
+
+    .modal {
+        padding: 8px;
+    }
+
+    .modal-contenido {
+        padding: 18px;
+    }
+
+    .tabla-factura {
+        font-size: 12px;
+    }
+}
+
+</style>
